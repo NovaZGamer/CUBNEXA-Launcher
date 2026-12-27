@@ -1,3 +1,4 @@
+
 name: Build CUBNEXA Android APK
 
 on:
@@ -28,13 +29,17 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: true
-          packages: 
+
+      - name: Validate Android Manifest
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('Manifest XML is valid')"
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: CUBNEXA-Launcher-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+          

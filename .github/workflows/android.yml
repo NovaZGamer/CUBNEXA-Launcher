@@ -1,4 +1,3 @@
-
 name: Build CUBNEXA Android APK
 
 on:
@@ -30,7 +29,9 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses
 
       - name: Validate Android Manifest
         run: |
@@ -44,4 +45,3 @@ jobs:
         with:
           name: CUBNEXA-Launcher-debug
           path: app/build/outputs/apk/debug/app-debug.apk
-          

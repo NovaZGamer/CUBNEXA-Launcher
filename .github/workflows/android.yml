@@ -27,11 +27,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK Licenses
-        run: |
-          set +o pipefail
-          yes | sdkmanager --licenses
+        with:
+          accept-android-sdk-licenses: true
 
       - name: Validate Android Manifest
         run: |
